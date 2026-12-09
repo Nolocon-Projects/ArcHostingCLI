@@ -1,4 +1,4 @@
-# Arc CLI - Server
+# Voxel CLI - Server
 import subprocess
 import json
 import shlex
@@ -21,7 +21,7 @@ def write_lock_command():
 def write_lock_file(server_address):
     update_local_server()
     if server_address is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     server_dir = get_local_path(server_address)
     if server_dir is None:
@@ -39,7 +39,7 @@ def write_lock_file(server_address):
         # Persist lock information as JSON for safe, consistent parsing.
         lock_file.write_text(json.dumps(lock_data), encoding="utf-8")
         console.print(f"Lock file created at {lock_file}. Server is now running.")
-    commit_changes("Arc Server Lockfile Creation")
+    commit_changes("Voxel Server Lockfile Creation")
     upload_changes()
 
 @server_app.command("remove-lock")
@@ -56,7 +56,7 @@ def remove_lock_command(
 
 def remove_lock(server_address, force: bool = False):
     if server_address is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     server_dir = get_local_path(server_address)
     if server_dir is None:
@@ -79,9 +79,9 @@ def remove_lock(server_address, force: bool = False):
         else:            
             lock_file.unlink()
             if not force:
-                commit_changes("Arc Server Lockfile Removal")
+                commit_changes("Voxel Server Lockfile Removal")
             else:
-                commit_changes("Arc Server Force Lockfile Removal")
+                commit_changes("Voxel Server Force Lockfile Removal")
             upload_changes()
             console.print(f"Lock file at {lock_file} removed. Server is now stopped.")
     else:
@@ -90,7 +90,7 @@ def remove_lock(server_address, force: bool = False):
 def is_locked(server_address):
     update_local_server()
     if server_address is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return False
     server_dir = get_local_path(server_address)
     if server_dir is None:
@@ -107,7 +107,7 @@ def run_server():
     config_data = config.load_config(CONFIG_FILE)
     server_address = config_data.get("server_address")
     if server_address is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     if is_locked(server_address):
         console.print("Server is already running. Please stop it before starting a new one.")
@@ -115,9 +115,9 @@ def run_server():
     server_dir = get_local_path(server_address)
     if server_dir is None:
             raise RuntimeError("Server directory could not be determined")
-    config_file = server_dir / "arcHost.config"
+    config_file = server_dir / "voxel.config"
     if not config_file.exists():
-        console.print("Server repository is not initialized. Please run 'arc server init' first.")
+        console.print("Server repository is not initialized. Please run 'voxel server init' first.")
         return
     write_lock_file(server_address)
     prepare_server_environment(server_dir)

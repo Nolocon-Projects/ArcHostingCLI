@@ -1,4 +1,4 @@
-# Arc CLI - Server
+# Voxel CLI - Server
 import json
 import shutil
 import subprocess
@@ -66,11 +66,11 @@ def show_server():
 def update_local_server():
     repo_url = config.load_config(CONFIG_FILE).get("server_address")
     if repo_url is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     gh_access_token = config.get_keyring("https://github.com")
     if not gh_access_token:
-        console.print("GitHub token not found. Please run 'arc provider setup' first.")
+        console.print("GitHub token not found. Please run 'voxel provider setup' first.")
         return
 
     authenticated_url = authenticated_repo_url(repo_url, gh_access_token)
@@ -93,19 +93,19 @@ def download_server():
 
 def clone_server_repo(repo_url: str, authenticated_url: str | None = None):
     if repo_url is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
 
     if authenticated_url is None:
         access_token = config.get_keyring("https://github.com")
         if not access_token:
-            console.print("GitHub token not found. Please run 'arc provider setup' first.")
+            console.print("GitHub token not found. Please run 'voxel provider setup' first.")
             return
         authenticated_url = authenticated_repo_url(repo_url, access_token)
 
     download_path = get_local_path(repo_url)
     if download_path is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
 
     subprocess.run(["git", "clone", authenticated_url, str(download_path)], check=True)
@@ -119,7 +119,7 @@ def create_server_repo(
     token = config.get_keyring("https://github.com")
     if token is None:
         console.print(
-            "GitHub token not found. Please run 'arc provider setup' first."
+            "GitHub token not found. Please run 'voxel provider setup' first."
         )
         return
     if name is None:
@@ -141,14 +141,14 @@ def init_server(server_address: str | None = None):
     if server_address is None:
         server_address = config.load_config(CONFIG_FILE).get("server_address")
         if server_address is None:
-            console.print("No server repository set. Please run 'arc server select' first or provide a server address.")
+            console.print("No server repository set. Please run 'voxel server select' first or provide a server address.")
             return
     server_dir = get_local_path(server_address)
     if server_dir is None:
         raise RuntimeError("Server directory could not be determined")
     file = (
         server_dir
-        / "arcHost.config"
+        / "voxel.config"
     )
     file_data = {
         "version": APP_VERSION,
@@ -157,7 +157,7 @@ def init_server(server_address: str | None = None):
         json.dumps(file_data, indent=4),
         encoding="utf-8"
     )
-    commit_changes("Base ArcHost Config Creation")
+    commit_changes("Base Voxel Config Creation")
     upload_changes()
     console.print("Server repository initialized.")
     
@@ -167,10 +167,10 @@ def invite_user(username: str):
     permission = "push"
     token = config.get_keyring("https://github.com")
     if token is None:
-        console.print("GitHub token not found. Please run 'arc provider setup' first.")
+        console.print("GitHub token not found. Please run 'voxel provider setup' first.")
         return
     if not repo_url:
-        console.print("Server repository not set. Please run 'arc server select' first.")
+        console.print("Server repository not set. Please run 'voxel server select' first.")
         return
     
     github_api.invite_collaborator(token, repo_url, username, permission)
@@ -190,19 +190,19 @@ def save_server(
         help="Skip confirmation prompts and proceed with destructive split operations."
     )
 ):
-    commit_changes("Arc Server Execution Changes", force=force)
+    commit_changes("Voxel Server Execution Changes", force=force)
 
 
 
 def commit_changes(message: str = "No commit message provided", force: bool = False):
     repo_url = config.load_config(CONFIG_FILE).get("server_address")
     if repo_url is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     repository_path = get_local_path(repo_url)
     assert repository_path is not None
     if not repository_path.exists():
-        console.print(f"Local repository not found at {repository_path}. Please run 'arc server fetch' first.")
+        console.print(f"Local repository not found at {repository_path}. Please run 'voxel server fetch' first.")
         return
 
     # Handle Files too large for Git LFS by splitting them.
@@ -233,12 +233,12 @@ def commit_changes(message: str = "No commit message provided", force: bool = Fa
 def upload_changes():
     repo_url = config.load_config(CONFIG_FILE).get("server_address")
     if repo_url is None:
-        console.print("No server repository set. Please run 'arc server select' first.")
+        console.print("No server repository set. Please run 'voxel server select' first.")
         return
     repository_path = get_local_path(repo_url)
     assert repository_path is not None
     if not repository_path.exists():
-        console.print(f"Local repository not found at {repository_path}. Please run 'arc server fetch' first.")
+        console.print(f"Local repository not found at {repository_path}. Please run 'voxel server fetch' first.")
         return
     subprocess.run(["git", "-C", str(repository_path), "push"], check=True)
     
@@ -248,7 +248,7 @@ def set_execution_command(command: str | None = None):
     repo_url = config.load_config(CONFIG_FILE).get("server_address")
     if repo_url is None:
         console.print(
-            "No server repository set. Please run 'arc server select' first."
+            "No server repository set. Please run 'voxel server select' first."
         )
         return
     if command is None:
@@ -257,10 +257,10 @@ def set_execution_command(command: str | None = None):
 
     if server_dir is None:
         raise RuntimeError("Server directory could not be determined")
-    config_file = server_dir / "arcHost.config"
+    config_file = server_dir / "voxel.config"
     if not config_file.exists():
         console.print(
-            "Server repository is not initialized. Please run 'arc server init' first."
+            "Server repository is not initialized. Please run 'voxel server init' first."
         )
         return
     config_data = config.load_config(config_file)

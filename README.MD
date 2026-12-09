@@ -1,6 +1,6 @@
-# ArcHosting Command Line Interface
+# Voxel Command Line Interface
 
-ArcHosting CLI is a simple tool that uses Git to synchronize a server between different devices and allows other players to join through tunneling.
+Voxel is a simple tool that uses Git to synchronize a server between different devices and allows other players to join through tunneling.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ You can run the code yourself. Make sure all requirements are installed.
 If Git is installed, navigate to any directory and run:
 
 ```bash
-git clone https://github.com/Nolocon-Projects/ArcHostingCLI
+git clone https://github.com/Nolocon-Projects/voxel
 ```
 
 ##### [B] Using GitHub CLI
@@ -30,16 +30,16 @@ git clone https://github.com/Nolocon-Projects/ArcHostingCLI
 If you prefer GitHub CLI, navigate to any directory and run:
 
 ```bash
-gh repo clone Nolocon-Projects/ArcHostingCLI
+gh repo clone Nolocon-Projects/voxel
 ```
 
 ##### [C] Downloading a ZIP Archive
 
 You can also click the green **Code** button on the GitHub page and download the ZIP archive. Make sure to extract it to your desired location.
 
-#### Adding ArcCLI to Your PATH
+#### Adding Voxel to Your PATH
 
-To use ArcCLI globally, add its directory to your system's PATH environment variable. This allows the `arc` command to be recognized from anywhere.
+To use Voxel globally, add its directory to your system's PATH environment variable. This allows the `voxel` command to be recognized from anywhere.
 
 #### Executing the Code
 
@@ -49,21 +49,21 @@ You can now run:
 python main.py [ARGUMENTS]
 ```
 
-to use ArcHosting CLI.
+to use Voxel CLI.
 
 Make sure Python has been added to your PATH. Otherwise, replace `python` with the full path to your Python executable.
 
 You can also create an alias to use shorter commands such as:
 
 ```bash
-arc server
+voxel server
 ```
 
 Refer to your operating system's documentation for instructions on creating aliases.
 
 ### Using the Portable Release
 
-You can use a portable release of ArcCLI. Please note that some additional setup may be required.
+You can use a portable release of Voxel. Please note that some additional setup may be required.
 
 #### Downloading the Release
 
@@ -77,11 +77,11 @@ Refer to your operating system's documentation for instructions on modifying the
 
 #### Using the Portable Version
 
-If ArcCLI has been added to your PATH, you can use it with the `arc` command. Otherwise, run it using its full file path.
+If Voxel has been added to your PATH, you can use it with the `voxel` command. Otherwise, run it using its full file path.
 
 ### Using the Installer
 
-ArcCLI includes installers for both Windows and Linux.
+Voxel includes installers for both Windows and Linux.
 
 Go to the Releases page, download the installer for your operating system, and run it.
 
@@ -91,4 +91,4 @@ Go to the Releases page, download the installer for your operating system, and r
 chmod +x [FILENAME]
 ```
 
-Then follow the installer's instructions. Once installation is complete, ArcCLI will be available system-wide.
+Then follow the installer's instructions. Once installation is complete, Voxel will be available system-wide.

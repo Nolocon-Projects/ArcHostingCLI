@@ -1,4 +1,4 @@
-# Arc CLI - Provider management
+# Voxel CLI - Provider management
 import subprocess
 import typer
 from rich.console import Console

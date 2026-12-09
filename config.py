@@ -1,4 +1,4 @@
-# Arc CLI Configuration management
+# Voxel CLI Configuration management
 import json
 import keyring
 from constants import *
@@ -32,13 +32,13 @@ def save_config(file, updates: dict):
 
 
 def save_keyring(name: str, key: str):
-    keyring.set_password("ArcHosting", name, key)  
+    keyring.set_password("Voxel", name, key)
 
 def get_keyring(name: str) -> str:
     # Return None when not found to allow callers to handle missing tokens
     # without relying on exceptions for control flow.
-    value = keyring.get_password("ArcHosting", name)
+    value = keyring.get_password("Voxel", name)
     return value
 
 def delete_keyring(name: str):
-    keyring.delete_password("ArcHosting", name)
+    keyring.delete_password("Voxel", name)

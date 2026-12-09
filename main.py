@@ -1,4 +1,4 @@
-# Arc CLI - A command-line tool for managing Arc repositories
+# Voxel - A command-line tool for managing Voxel repositories
 from urllib.parse import urlparse
 
 import typer
@@ -23,7 +23,7 @@ app.add_typer(server_app, name="server")
 
 
 def show_home():
-    console.print(Panel.fit(BRAND, title="ArcCLI", subtitle=f"v{APP_VERSION}"))
+    console.print(Panel.fit(BRAND, title="Voxel", subtitle=f"v{APP_VERSION}"))
     console.print("Play together easily")
 
 
@@ -35,7 +35,7 @@ def main(ctx: typer.Context):
 
 @app.command()
 def version():
-    console.print(f"ArcCLI v{APP_VERSION}")
+    console.print(f"Voxel v{APP_VERSION}")
 
 @app.command()
 def about():
